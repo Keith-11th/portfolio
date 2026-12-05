@@ -1,9 +1,13 @@
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+
 function App() {
   return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-      <h1 className="text-5xl font-bold text-white">
-        Hello, I'm Keith
-      </h1>
+    <div className="bg-gray-900 text-white">
+      <Navbar />
+      <main>
+        <Hero />
+      </main>
     </div>
   )
 }

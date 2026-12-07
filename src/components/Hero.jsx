@@ -1,5 +1,5 @@
 function Hero() {
-  const skills = ['Python', 'Java', 'JavaScript', 'TypeScript', 'React']
+  const skills = ['React', 'TypeScript', 'Spring Boot', 'Django', 'Java', 'Python']
 
   return (
     <section id="home" className="min-h-screen flex items-center pt-16">
@@ -9,12 +9,12 @@ function Hero() {
           <h1 className="text-5xl md:text-6xl font-bold text-white">
             Keith Douglas Kirabo
           </h1>
-          <p className="mt-4 text-xl text-gray-300">
-            Junior Software Developer · Full-Stack Developer · Software Engineer
-          </p>
+          <p className="mt-4 text-xl text-gray-300">Full-Stack Developer</p>
           <p className="mt-6 text-gray-400 max-w-lg">
-            I build web applications from the database to the user interface,
-            using Python, Java, JavaScript, TypeScript and React.
+            Software Engineering undergraduate building end-to-end web
+            applications and RESTful APIs. I turn complex workflows into
+            clean, reliable software using React, TypeScript, Spring Boot,
+            and Django.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">
@@ -50,7 +50,7 @@ function Hero() {
             <img
               src="/profile.jpg"
               alt="Keith Douglas Kirabo"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-top"
               onError={(e) => {
                 e.target.style.display = 'none'
               }}

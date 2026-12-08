@@ -23,13 +23,13 @@ function Projects() {
       title: 'Exam Results Analyzer',
       status: null,
       summary:
-        'A backend academic analytics engine designed to automate grade processing, GPA calculations, and student performance reporting.',
+        'A full-stack web app that helps class teachers turn raw exam marks into rankings, grades, class insights, and learner comments.',
       built:
-        'Architected a modular REST API in Java and Spring Boot featuring structured data models, clean service layers, and automated aggregation endpoints to process multi-course student records accurately.',
-      stack: ['Java', 'Spring Boot', 'Maven', 'REST APIs', 'MySQL'],
-      demo: null,
-      github: 'https://github.com/Keith-11th/YOUR-REPO-NAME#readme',
-      githubLabel: 'View README',
+        'Built a React frontend and a Java Spring Boot REST API with teacher accounts and PostgreSQL storage, plus a Python script that analyses results and writes learner comments. Deployed with Cloudflare Pages, Render, and Neon.',
+      stack: ['React', 'Java', 'Spring Boot', 'Python', 'PostgreSQL', 'Docker'],
+      demo: 'https://exam-results-analyzer.pages.dev/',
+      github: 'https://github.com/Keith-11th/Exam-Results-Analyzer',
+      githubLabel: 'GitHub',
     },
   ]
 

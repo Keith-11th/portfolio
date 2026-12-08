@@ -15,7 +15,7 @@ function Projects() {
         'Django REST Framework',
         'MySQL / PostgreSQL',
       ],
-      demo: 'https://YOUR-LIVE-LINK-HERE',
+      demo: 'https://field-attendance-system.pages.dev/',
       github: 'https://github.com/Keith-11th/Field-attendance-system',
       githubLabel: 'GitHub',
     },

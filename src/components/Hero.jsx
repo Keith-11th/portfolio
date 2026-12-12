@@ -1,6 +1,6 @@
 import Typewriter from './Typewriter'
 
-const roles = ['Full-Stack Developer', 'React Developer', 'Spring Boot & Django Developer', 'IT Tutor']
+const roles = ['Full-Stack Developer', 'Software Engineer', 'IT Tutor']
 
 function Hero() {
   const skills = ['React', 'TypeScript', 'Spring Boot', 'Django', 'Java', 'Python']

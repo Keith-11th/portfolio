@@ -2,11 +2,11 @@ function Skills() {
   const groups = [
     {
       title: 'Frontend',
-      items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite'],
+      items: ['React', 'TypeScript', 'JavaScript'],
     },
     {
       title: 'Backend',
-      items: ['Java', 'Spring Boot', 'Python', 'Django', 'Django REST Framework'],
+      items: ['Java', 'Spring Boot', 'Python', 'Django REST Framework'],
     },
     {
       title: 'Databases',
@@ -14,7 +14,7 @@ function Skills() {
     },
     {
       title: 'Tools & Practices',
-      items: ['Git', 'GitHub', 'Maven', 'REST APIs'],
+      items: ['Git', 'GitHub', 'REST APIs'],
     },
   ]
 

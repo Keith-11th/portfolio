@@ -37,7 +37,7 @@ function Navbar() {
     <nav className="fixed top-0 w-full z-50 bg-gray-900/80 backdrop-blur border-b border-white/10">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <a href="#home" className="text-xl font-bold text-white">
-          Keith<span className="text-blue-500">.</span>
+          Portfolio<span className="text-blue-500">.</span>
         </a>
 
         <ul className="hidden md:flex gap-8">

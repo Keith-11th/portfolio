@@ -19,7 +19,7 @@ function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-24 bg-gray-950 border-t border-gray-800">
+    <section id="skills" className="py-24 bg-gray-950/60 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-white">
           My <span className="text-blue-500">Skills</span>

@@ -1,19 +1,14 @@
-import { useMemo } from 'react'
+// Generated once at module load, so rendering stays pure.
+const stars = Array.from({ length: 50 }, (_, i) => ({
+  id: i,
+  top: Math.random() * 100,
+  left: Math.random() * 100,
+  size: Math.random() * 2 + 1,
+  delay: Math.random() * 5,
+  duration: 3 + Math.random() * 4,
+}))
 
 function Background() {
-  const stars = useMemo(
-    () =>
-      Array.from({ length: 50 }, (_, i) => ({
-        id: i,
-        top: Math.random() * 100,
-        left: Math.random() * 100,
-        size: Math.random() * 2 + 1,
-        delay: Math.random() * 5,
-        duration: 3 + Math.random() * 4,
-      })),
-    []
-  )
-
   return (
     <div className="fixed inset-0 z-0 overflow-hidden bg-[#060b1a] pointer-events-none">
       <div className="blob animate-float-a bg-blue-600 w-[620px] h-[620px] -top-48 -left-48" />

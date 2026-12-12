@@ -2,4 +2,88 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  background: #060b1a;
+}
+
+/* ---------- Animated background ---------- */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  opacity: 0.25;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(96, 165, 250, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #bfdbfe;
+  animation-name: twinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes float-a { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(60px, 40px); } }
+@keyframes float-b { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-50px, 60px); } }
+@keyframes float-c { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(40px, -50px); } }
+@keyframes float-d { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-40px, -30px); } }
+
+.animate-float-a { animation: float-a 18s ease-in-out infinite; }
+.animate-float-b { animation: float-b 22s ease-in-out infinite; }
+.animate-float-c { animation: float-c 20s ease-in-out infinite; }
+.animate-float-d { animation: float-d 25s ease-in-out infinite; }
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Terminal panel ---------- */
+.panel {
+  background: rgba(10, 16, 32, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+.panel-hover {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.panel-hover:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+}
+
+/* ---------- Typing cursor ---------- */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  margin-left: 2px;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .blob, .star, .cursor { animation: none !important; }
 }

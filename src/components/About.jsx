@@ -1,14 +1,15 @@
+import TerminalWindow from './TerminalWindow'
+
 function About() {
   const facts = [
     { label: 'Role', value: 'Full-Stack Developer' },
-    { label: 'Focus', value: 'Full-Stack Development' },
     { label: 'Education', value: 'BSc Software Engineering, Victoria University' },
     { label: 'Also', value: 'IT Tutor at Edhen School Christian' },
     { label: 'Location', value: 'Uganda' },
   ]
 
   return (
-    <section id="about" className="py-24 bg-gray-950">
+    <section id="about" className="py-24 bg-gray-950/60">
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-white">
           About <span className="text-blue-500">Me</span>
@@ -36,8 +37,8 @@ function About() {
             </p>
           </div>
 
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-            <h3 className="text-lg font-semibold text-white mb-4">Quick facts</h3>
+          <TerminalWindow title="keith@portfolio: ~/about">
+            <p className="text-green-400 text-sm font-mono mb-4">$ cat quick-facts.txt</p>
             <dl className="space-y-4">
               {facts.map((fact) => (
                 <div key={fact.label} className="flex gap-4">
@@ -48,7 +49,7 @@ function About() {
                 </div>
               ))}
             </dl>
-          </div>
+          </TerminalWindow>
         </div>
       </div>
     </section>

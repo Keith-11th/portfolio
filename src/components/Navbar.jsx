@@ -1,18 +1,40 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+
+const links = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Contact', href: '#contact' },
+]
 
 function Navbar() {
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('home')
 
-  const links = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
-  ]
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id)
+        })
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    )
+    links.forEach(({ href }) => {
+      const el = document.querySelector(href)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
+
+  const linkClass = (href) =>
+    active === href.slice(1)
+      ? 'text-blue-400'
+      : 'text-gray-300 hover:text-blue-400'
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-gray-900/90 backdrop-blur border-b border-gray-800">
+    <nav className="fixed top-0 w-full z-50 bg-gray-900/80 backdrop-blur border-b border-white/10">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <a href="#home" className="text-xl font-bold text-white">
           Keith<span className="text-blue-500">.</span>
@@ -23,7 +45,7 @@ function Navbar() {
             <li key={link.name}>
               <a
                 href={link.href}
-                className="text-gray-300 hover:text-blue-400 transition-colors"
+                className={`transition-colors ${linkClass(link.href)}`}
               >
                 {link.name}
               </a>
@@ -35,19 +57,20 @@ function Navbar() {
           onClick={() => setOpen(!open)}
           className="md:hidden text-gray-200 text-2xl px-2"
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
-          {open ? '✕' : '☰'}
+          {open ? '\u2715' : '\u2630'}
         </button>
       </div>
 
       {open && (
-        <ul className="md:hidden px-6 pb-4 space-y-3 border-t border-gray-800 bg-gray-900">
+        <ul className="md:hidden px-6 pb-4 space-y-3 border-t border-white/10 bg-gray-900">
           {links.map((link) => (
             <li key={link.name} className="pt-3">
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block text-gray-300 hover:text-blue-400 transition-colors"
+                className={`block transition-colors ${linkClass(link.href)}`}
               >
                 {link.name}
               </a>
